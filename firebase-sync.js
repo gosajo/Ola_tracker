@@ -282,17 +282,23 @@ onAuthStateChanged(auth, async (user) => {
 
 document.addEventListener("DOMContentLoaded", () => {
   const getVal = id => document.getElementById(id)?.value?.trim() || "";
-  document.getElementById("cloudLoginBtn")?.addEventListener("click", () => {
-    window.RideLogCloud.signIn(getVal("cloudEmail"), getVal("cloudPassword"));
+  document.getElementById("cloudLoginBtn")?.addEventListener("click", async () => {
+    try { await window.RideLogCloud.signIn(getVal("cloudEmail"), getVal("cloudPassword")); }
+    catch (err) { setSyncStatus("Sign-in failed: " + formatErr(err)); }
   });
-  document.getElementById("cloudSignUpBtn")?.addEventListener("click", () => {
-    window.RideLogCloud.signUp(getVal("cloudEmail"), getVal("cloudPassword"));
+  document.getElementById("cloudSignUpBtn")?.addEventListener("click", async () => {
+    try { await window.RideLogCloud.signUp(getVal("cloudEmail"), getVal("cloudPassword")); }
+    catch (err) { setSyncStatus("Account creation failed: " + formatErr(err)); }
   });
-  document.getElementById("cloudGoogleBtn")?.addEventListener("click", () => {
-    window.RideLogCloud.signInGoogle();
+  document.getElementById("cloudGoogleBtn")?.addEventListener("click", async () => {
+    try { await window.RideLogCloud.signInGoogle(); }
+    catch (err) { setSyncStatus("Google sign-in failed: " + formatErr(err)); }
   });
-  document.getElementById("cloudSyncNowBtn")?.addEventListener("click", () => {
-    window.RideLogCloud.pushState().then(ok => { if (!ok) setSyncStatus("Not synced. Your local data is safe; retry after checking connection."); });
+  document.getElementById("cloudSyncNowBtn")?.addEventListener("click", async () => {
+    try {
+      const ok = await window.RideLogCloud.pushState();
+      if (!ok) setSyncStatus("Not synced. Your local data is safe; retry after checking connection.");
+    } catch (err) { setSyncStatus("Sync failed: " + formatErr(err) + ". Local data is still on this device."); }
   });
   document.getElementById("cloudLogoutBtn")?.addEventListener("click", async () => {
     if (typeof window.requestExitGuard === "function") {

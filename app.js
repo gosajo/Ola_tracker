@@ -18,12 +18,28 @@ const blankVehicle = (name, reg = '', baseOdo = 0) => ({
   services: []
 });
 
-let db = JSON.parse(localStorage.getItem(KEY) || 'null');
+function readStoredDb() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (parsed && Array.isArray(parsed.vehicles)) return parsed;
+  } catch (err) { console.warn('RideLog local data could not be parsed; trying the last safe snapshot.', err); }
+  try {
+    const snapshot = JSON.parse(localStorage.getItem(SNAP_KEY) || 'null');
+    if (snapshot && Array.isArray(snapshot.vehicles)) return snapshot;
+  } catch (err) { console.warn('RideLog safe snapshot could not be parsed.', err); }
+  return null;
+}
+let db = readStoredDb();
 if (!db) db = { profileName: 'Gowtham', mobile: '', vehicles: [blankVehicle('Ola S1 X')], selected: null, theme: 'light' };
 if (!db.profileName) db.profileName = 'Gowtham';
 if (!db.vehicles?.length) db.vehicles = [blankVehicle('Ola S1 X')];
+db.vehicles = db.vehicles.filter(x => x && typeof x === 'object');
+if (!db.vehicles.length) db.vehicles = [blankVehicle('Ola S1 X')];
 db.vehicles.forEach(x => {
-  x.baseOdo = Math.max(0, Number(x.baseOdo) || 0);
+  if (!x.id) x.id = uid();
+  if (!x.name) x.name = 'Vehicle';
+  x.baseOdo = Math.max(0, Number(x.baseOdo ?? x.startingOdo) || 0);
   if (!Array.isArray(x.services)) x.services = [];
   if (!Array.isArray(x.rides)) x.rides = [];
   if (/punch/i.test(x.name)) {
@@ -281,6 +297,7 @@ function triggerNotifications() {
   });
 
   const listEl = $('smartNotificationsList');
+  if (!listEl) return;
   if (alerts.length) {
     listEl.innerHTML = alerts.map(a => `<div style="padding:6px 0;border-bottom:1px solid var(--line)">${esc(a.msg)}</div>`).join('');
     if ('Notification' in window && Notification.permission === 'granted') {
@@ -973,6 +990,21 @@ function renderAll() {
   updateSyncBadges();
 }
 
-if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-initChargeDate();
-renderAll();
+window.renderAll = renderAll;
+window.addEventListener('error', event => {
+  console.error('RideLog runtime error:', event.error || event.message);
+  const status = $('syncStatusText');
+  if (status) status.textContent = 'RideLog encountered an error. Your saved data has not been intentionally cleared. Reload the app; if it continues, send this message: ' + (event.message || 'unknown error');
+});
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Offline cache registration skipped:', err)));
+try {
+  initChargeDate();
+  renderAll();
+  // Persist normalized data only after the interface has rendered successfully.
+  localStorage.setItem(KEY, JSON.stringify(db));
+} catch (err) {
+  console.error('RideLog could not finish starting:', err);
+  const status = $('syncStatusText');
+  if (status) status.textContent = 'Startup error: ' + (err?.message || String(err)) + '. Your existing local data was preserved.';
+  throw err;
+}

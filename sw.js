@@ -1,5 +1,5 @@
-const C = 'ridelog-v9.0-1';
-const F = ['./', './index.html', './app.js', './firebase-sync.js', './manifest.json', './icon.svg'];
+const C = 'ridelog-v9.1.0';
+const F = ['./', './index.html', './app.js?v=9.1.0', './firebase-sync.js?v=9.1.0', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(F)));
