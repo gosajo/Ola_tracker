@@ -1,17 +1,15 @@
 {
-  "name": "RideLog – EV Tracker",
+  "name": "RideLog — EV Companion v8.4",
   "short_name": "RideLog",
-  "start_url": "./",
+  "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
-  "description": "RideLog V6: EV ride, charging, service and advanced statistics logbook",
+  "background_color": "#0f1713",
+  "theme_color": "#0f1713",
   "icons": [
     {
       "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "sizes": "512x512",
+      "type": "image/svg+xml"
     }
   ]
 }

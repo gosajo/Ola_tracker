@@ -1,125 +1,815 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f4f5f1"><link rel="manifest" href="manifest.json">
-<title>RideLog</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#087fbd">
+<link rel="manifest" href="manifest.json">
+<title>RideLog — v9.0</title>
 <style>
-:root{--bg:#fff;--panel:#fff;--soft:#f1f4f1;--ink:#202722;--muted:#727b73;--line:#e7ebe7;--accent:#638b74;--accent2:#e5eee7;--danger:#a84e48;--shadow:0 2px 12px #18251b08}
-[data-theme=dark]{--bg:#101311;--panel:#1a201c;--soft:#252d27;--ink:#edf1ed;--muted:#a0aaa2;--line:#303a33;--accent:#91b69c;--accent2:#293d30;--danger:#f08b80;--shadow:none}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-header{max-width:1100px;margin:auto;padding:18px 16px 8px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-weight:800;letter-spacing:.2px;font-size:19px}.sub{font-size:12px;color:var(--muted);margin-top:2px}
-main{max-width:1100px;margin:auto;padding:8px 14px 100px}
-.vehicle-chip{background:var(--accent2);border:0;border-radius:30px;padding:9px 13px;color:var(--ink);font-weight:700}
-nav{display:flex;gap:6px;overflow:auto;padding:9px 0 12px;position:sticky;top:0;background:var(--bg);z-index:5}
-nav button,.btn{border:1px solid transparent;background:var(--soft);color:var(--ink);padding:10px 13px;border-radius:12px;font:inherit;font-weight:650;white-space:nowrap}
-nav button.active,.primary{background:var(--accent);color:#fff}
-[data-theme=dark] nav button.active,[data-theme=dark] .primary{color:#101711}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;box-shadow:var(--shadow)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.metric{background:var(--soft);border-radius:14px;padding:13px}.metric small{color:var(--muted);display:block}.metric strong{font-size:21px;display:block;margin-top:4px}
-h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 10px}
-.muted{color:var(--muted);font-size:13px}.big{font-size:29px;font-weight:800;letter-spacing:-1px}
-label{display:block;font-size:13px;font-weight:650;margin:11px 0 5px}
-input:not([type=range]),select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:inherit}
-input[type=range]{width:100%;height:34px;margin:4px 0;appearance:none;background:transparent;accent-color:var(--accent);touch-action:pan-y}
-input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:20px;background:linear-gradient(90deg,var(--accent2),#dce5de)}
-input[type=range]::-webkit-slider-thumb{appearance:none;width:25px;height:25px;border-radius:50%;background:#fff;border:1px solid #d9e0da;box-shadow:0 1px 5px #18251b30;margin-top:-9px}
-input[type=range]::-moz-range-track{height:7px;border-radius:20px;background:var(--accent2)}
-input[type=range]::-moz-range-thumb{width:23px;height:23px;border-radius:50%;background:#fff;border:1px solid #d9e0da;box-shadow:0 1px 5px #18251b30}
-.slider-value{font-size:19px;font-weight:800;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
-.slider-block{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px}
+:root {
+  --bg: #eef6fc;
+  --panel: #ffffff;
+  --panel-glass: rgba(255, 255, 255, 0.92);
+  --soft: #e2f0fa;
+  --ink: #0f2537;
+  --muted: #4d6b82;
+  --line: #c4dced;
+  --accent: #087fbd;
+  --accent-strong: #075985;
+  --accent-light: #67c8f5;
+  --accent2: #d9f0ff;
+  --teal: #0ea5e9;
+  --teal-soft: #e0f2fe;
+  --amber: #d97706;
+  --amber-soft: #fef3c7;
+  --coral: #e11d48;
+  --coral-soft: #ffe4e6;
+  --violet: #2563eb;
+  --violet-soft: #dbeafe;
+  --danger: #dc2626;
+  --grad-hero: linear-gradient(135deg, #075985 0%, #0284c7 52%, #38bdf8 100%);
+  --grad-card: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(242,249,255,0.95) 100%);
+  --shadow: 0 10px 28px -6px rgba(2, 132, 199, 0.12), 0 2px 6px -1px rgba(15, 37, 55, 0.06);
+  --radius: 20px;
+  --font-main: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+[data-theme=dark] {
+  --bg: #07131f;
+  --panel: #0d1e2e;
+  --panel-glass: rgba(13, 30, 46, 0.92);
+  --soft: #13293d;
+  --ink: #eef7ff;
+  --muted: #8fb2cc;
+  --line: #1f3d57;
+  --accent: #38bdf8;
+  --accent-strong: #7dd3fc;
+  --accent-light: #bae6fd;
+  --accent2: #12324d;
+  --teal: #22d3ee;
+  --teal-soft: #0e2d3b;
+  --amber: #fbbf24;
+  --amber-soft: #332509;
+  --coral: #fb7185;
+  --coral-soft: #3b1322;
+  --violet: #60a5fa;
+  --violet-soft: #16294a;
+  --danger: #f87171;
+  --grad-hero: linear-gradient(135deg, #0369a1 0%, #0284c7 55%, #0ea5e9 100%);
+  --grad-card: linear-gradient(180deg, rgba(16,36,55,0.98) 0%, rgba(11,25,39,0.96) 100%);
+  --shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.6);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.18), transparent 44%),
+    radial-gradient(circle at 92% 8%, rgba(2, 132, 199, 0.14), transparent 42%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font-main);
+  font-size: 15px;
+  min-height: 100vh;
+}
+header {
+  max-width: 1100px;
+  margin: auto;
+  padding: 16px 16px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.welcome-title { font-weight: 800; letter-spacing: -0.4px; font-size: 21px; line-height: 1.2; }
+main { max-width: 1100px; margin: auto; padding: 4px 14px 100px; }
+.vehicle-chip {
+  background: var(--accent2);
+  border: 1px solid rgba(2, 132, 199, 0.35);
+  border-radius: 30px;
+  padding: 8px 15px;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 13px;
+}
+.card {
+  background: var(--grad-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin: 12px 0;
+  box-shadow: var(--shadow);
+}
+.hero-card {
+  background: var(--grad-hero);
+  color: #ffffff;
+  border: 0;
+  box-shadow: 0 14px 32px -8px rgba(2, 132, 199, 0.38);
+}
+.hero-card .muted { color: rgba(255, 255, 255, 0.88); }
+.hero-card .ring:before { background: #09253d; }
+.hero-card .ring-inner .from-pct { color: #bae6fd; }
+.hero-card .ring-inner .arrow-sep { color: #fde68a; }
+.hero-card .ring-inner .to-pct { color: #ffffff; }
+.pulse-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.pulse-tile {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+.pulse-tile small { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.88; font-weight: 700; }
+.pulse-tile strong { display: block; margin-top: 3px; font-size: 14px; font-weight: 800; }
 
-.odo-controls{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:9px;margin-bottom:5px}
-.odo-controls input{font-size:20px!important;font-weight:750;text-align:center;font-variant-numeric:tabular-nums;padding:9px 6px!important}
-.odo-step{height:42px;width:42px;border:1px solid var(--line);border-radius:12px;background:var(--accent2);color:var(--accent);font-size:24px;font-weight:700;line-height:1}
-.odo-step:active{transform:scale(.96)}
-.battery-pair{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.battery-single{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.battery-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:7px}.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}.legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block}.ring.dual{background:conic-gradient(#638b74 0 var(--charged),#e4a34a var(--charged) var(--total),var(--soft) var(--total) 100%)}[data-theme=dark] .ring.dual{background:conic-gradient(#91b69c 0 var(--charged),#e4a34a var(--charged) var(--total),var(--soft) var(--total) 100%)}.date-select{display:grid;grid-template-columns:1fr 1.35fr 1.1fr;gap:7px;background:var(--accent2);border:1px solid var(--line);border-radius:14px;padding:7px}.date-select select{min-width:0;padding:9px 7px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font:inherit;font-size:13px}
-.battery-item{display:grid;justify-items:center;gap:4px;min-width:88px}
-.battery-item .ring{width:88px;height:88px;flex-basis:88px}
-.battery-item .ring:before{inset:7px}
-.battery-item .ring span{font-size:20px}
-.history-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.history-toggle{border:1px solid var(--line);border-radius:50%;width:38px;height:38px;background:var(--accent2);color:var(--accent);font-size:0;display:grid;place-items:center;box-shadow:0 2px 5px #18251b0d}.history-toggle:before{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .18s}.history-toggle[aria-expanded="true"]:before{transform:translateY(2px) rotate(225deg)}
-.history-detail{padding:10px 0 0 2px}
-.icon-action{border:0;border-radius:10px;background:var(--soft);color:var(--ink);width:36px;height:34px;font-size:17px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.date-pick{display:flex;align-items:center;gap:8px;background:var(--accent2);border:1px solid var(--line);border-radius:18px;padding:5px 10px;color:var(--ink);max-width:100%}.date-pick input{border:0!important;background:transparent!important;padding:7px 2px!important;font-size:13px!important;min-width:0}.date-pick input::-webkit-calendar-picker-indicator{cursor:pointer}.service-readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.service-readings label{font-size:10px;letter-spacing:.2px;text-transform:uppercase;color:var(--muted);margin:0 0 4px}.service-readings input{padding:9px 5px!important;text-align:center;font-size:14px!important;border-radius:12px!important;background:var(--panel)!important}.service-slider{background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:8px 11px;margin:8px 0}.service-slider .toolbar{font-size:12px}.service-slider input[type=range]{margin:0}.service-slider input[type=range]::-webkit-slider-thumb{width:23px;height:23px;margin-top:-8px}
-button{cursor:pointer}.primary{border:0;padding:12px 16px;border-radius:12px;font-weight:750;margin-top:12px}
-.iconbtn{border:0;background:var(--soft);color:var(--ink);border-radius:10px;padding:7px 10px;font-size:16px}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
-.entry{border-top:1px solid var(--line);padding:12px 0}.entry:first-child{border-top:0}
-.hidden{display:none!important}.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:var(--accent2);color:var(--ink)}
-.ringwrap{display:flex;align-items:center;gap:16px}.ring{width:112px;height:112px;flex:0 0 112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) var(--p),var(--soft) 0);position:relative}
-.ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--panel)}.ring span{position:relative;font-size:25px;font-weight:800}
-.layout{display:grid;grid-template-columns:1fr;gap:10px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:10}
-.bottom button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:5px 8px;display:grid;gap:3px;justify-items:center}.bottom button.active{color:var(--accent);font-weight:800}.bottom b{font-size:18px}
-.bar{height:9px;background:var(--soft);border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:20px}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}
-@media(min-width:720px){main{padding:12px 24px 40px}.grid{grid-template-columns:repeat(4,1fr)}.layout{grid-template-columns:1.1fr .9fr}.bottom{position:static;max-width:1100px;margin:auto;border:0;background:transparent;justify-content:flex-start;gap:8px;padding:0 24px 20px}.bottom button{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 18px;font-size:13px;display:flex;gap:8px}header{padding:22px 24px 8px}}
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.grid-2x2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 520px) { .grid-2x2 { grid-template-columns: 1fr; } .pulse-grid { grid-template-columns: 1fr; } }
+
+.metric {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 13px 14px;
+  position: relative;
+  overflow: hidden;
+}
+.metric::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--grad-hero); }
+.grid .metric:nth-child(2)::before { background: linear-gradient(90deg, var(--amber), #f97316); }
+.grid .metric:nth-child(3)::before { background: linear-gradient(90deg, var(--coral), #f97316); }
+.grid .metric:nth-child(4)::before { background: linear-gradient(90deg, #0369a1, #38bdf8); }
+.metric small { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; display: block; }
+.metric strong { font-size: 20px; display: block; margin-top: 5px; font-weight: 800; letter-spacing: -0.5px; }
+h2 { font-size: 18px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.2px; }
+h3 { font-size: 15px; font-weight: 700; margin: 0 0 10px; }
+.muted { color: var(--muted); font-size: 13px; }
+.big { font-size: 28px; font-weight: 800; letter-spacing: -1px; }
+label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); margin: 12px 0 5px; }
+.grid-2x2 label { margin-top: 4px; }
+input:not([type=range]):not([type=checkbox]), select {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+  font-family: var(--font-main);
+  font-size: 14px;
+  font-weight: 600;
+  outline: none;
+}
+input:disabled, select:disabled { opacity: 0.72; background: var(--soft); cursor: not-allowed; }
+input:not([type=range]):not([type=checkbox]):focus, select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
+}
+input[type=range] { width: 100%; height: 36px; margin: 4px 0; appearance: none; background: transparent; accent-color: var(--accent); touch-action: pan-y; }
+input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 20px; background: var(--line); }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; border-radius: 50%; background: var(--grad-hero); border: 2px solid var(--panel); margin-top: -9px; cursor: pointer; }
+
+.odo-entry-row { display: grid; grid-template-columns: 1.45fr 0.75fr; gap: 10px; align-items: stretch; }
+@media (max-width: 580px) { .odo-entry-row { grid-template-columns: 1fr; } }
+.odo-direct-box { background: var(--soft); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; justify-content: center; }
+.odo-direct-box label { margin: 0 0 4px; }
+
+.stepper-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.step-btn { width: 40px; height: 40px; border-radius: 11px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-size: 20px; font-weight: 800; display: grid; place-items: center; flex: 0 0 40px; }
+.slider-value { font-size: 20px; font-weight: 800; text-align: center; color: var(--ink); font-variant-numeric: tabular-nums; flex: 1; }
+.slider-block { background: var(--soft); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-top: 6px; }
+.battery-single { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.ring.dual { background: conic-gradient(#fde047 0 var(--charged), #fb923c var(--charged) var(--total), rgba(255,255,255,0.22) var(--total) 100%); transition: background 0.35s ease; }
+.ring { width: 118px; height: 118px; flex: 0 0 118px; border-radius: 50%; display: grid; place-items: center; position: relative; }
+.ring:before { content: ""; position: absolute; inset: 10px; border-radius: 50%; background: var(--panel); }
+.ring-inner { position: relative; text-align: center; line-height: 1.2; z-index: 1; }
+.ring-inner .from-pct { font-size: 13px; font-weight: 700; color: var(--muted); display: block; }
+.ring-inner .arrow-sep { font-size: 11px; color: var(--accent); display: block; margin: 1px 0; }
+.ring-inner .to-pct { font-size: 22px; font-weight: 800; color: var(--ink); display: block; }
+
+.mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--soft); border: 1px solid var(--line); padding: 6px; border-radius: 14px; margin-bottom: 12px; }
+.mode-btn { padding: 10px; border-radius: 10px; background: transparent; color: var(--muted); font-weight: 800; font-size: 13px; }
+.mode-btn.active { background: var(--accent); color: #fff; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25); }
+
+.date-select { display: grid; grid-template-columns: 1fr 1.35fr 1.1fr; gap: 8px; background: var(--soft); border: 1px solid var(--line); border-radius: 14px; padding: 8px; }
+.date-select select { padding: 9px 7px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font-size: 13px; }
+.history-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.history-left { display: flex; align-items: flex-start; gap: 10px; flex: 1; min-width: 0; }
+.ride-check { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--accent); cursor: pointer; flex: 0 0 18px; }
+.history-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.history-detail { padding: 8px 0 0 28px; }
+.icon-action { border: 1px solid var(--line); border-radius: 10px; background: var(--soft); color: var(--ink); width: 36px; height: 34px; font-size: 15px; cursor: pointer; display: grid; place-items: center; }
+.icon-action.del { color: var(--danger); background: rgba(220, 38, 38, 0.08); border-color: rgba(220, 38, 38, 0.22); }
+.bulk-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; margin-top: 10px; }
+.bulk-bar label { margin: 0; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; text-transform: none; font-size: 13px; color: var(--ink); }
+.btn-danger { border: 1px solid rgba(220, 38, 38, 0.3); background: rgba(220, 38, 38, 0.12); color: var(--danger); padding: 7px 12px; border-radius: 10px; font-weight: 700; font-size: 12px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.date-pick { display: flex; align-items: center; gap: 8px; background: var(--soft); border: 1px solid var(--line); border-radius: 14px; padding: 6px 12px; }
+.date-pick input { border: 0 !important; background: transparent !important; padding: 6px 0 !important; font-size: 13px !important; }
+.service-readings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+.service-readings label { font-size: 9px; letter-spacing: 0.3px; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
+.service-readings input { padding: 8px 4px !important; text-align: center; font-size: 13px !important; border-radius: 10px !important; }
+button { cursor: pointer; border: 0; font-family: var(--font-main); }
+.btn { border: 1px solid var(--line); background: var(--soft); color: var(--ink); padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: 13px; }
+.btn:hover { background: var(--accent2); }
+.primary {
+  background: var(--grad-hero);
+  color: #ffffff;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 14px;
+  box-shadow: 0 6px 16px -4px rgba(2, 132, 199, 0.42);
+}
+.accent-warm {
+  background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+  color: #ffffff;
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 13px;
+}
+.iconbtn { border: 1px solid var(--line); background: var(--soft); color: var(--ink); border-radius: 10px; padding: 6px 10px; font-size: 15px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.entry { border-top: 1px solid var(--line); padding: 14px 0; }
+.entry:first-child { border-top: 0; }
+.hidden { display: none !important; }
+.pill { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; background: var(--accent2); color: var(--accent-strong); }
+.pill.due { background: var(--coral-soft); color: var(--coral); }
+.pill.soon { background: var(--amber-soft); color: var(--amber); }
+.pill.tag { background: var(--teal-soft); color: var(--accent-strong); border: 1px solid rgba(2, 132, 199, 0.25); }
+.layout { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.dirty-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; background: var(--amber-soft); color: var(--amber); }
+.dirty-badge.clean { background: var(--accent2); color: var(--accent-strong); }
+
+.export-menu { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding: 10px; border-radius: 14px; background: var(--soft); border: 1px solid var(--line); }
+
+.bottom {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--panel-glass);
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+  z-index: 100;
+}
+.bottom button { border: 0; background: transparent; color: var(--muted); font-size: 10px; font-weight: 700; padding: 6px 12px; border-radius: 12px; display: grid; gap: 3px; justify-items: center; }
+.bottom button.active { color: var(--accent-strong); background: var(--accent2); font-weight: 800; }
+.bottom b { font-size: 19px; line-height: 1; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { background: var(--soft); color: var(--ink); font-weight: 800; }
+td, th { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+@media (min-width: 720px) {
+  main { padding: 12px 24px 100px; }
+  .grid { grid-template-columns: repeat(4, 1fr); }
+  .layout { grid-template-columns: 1.1fr 0.9fr; }
+  .bottom { justify-content: center; gap: 12px; padding: 10px 24px calc(10px + env(safe-area-inset-bottom)); }
+  .bottom button { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 18px; font-size: 13px; display: flex; gap: 8px; }
+  .bottom button.active { background: var(--accent2); border-color: var(--accent); }
+  header { padding: 22px 24px 8px; }
+}
+
+.month-circles-wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+@media (min-width: 640px) { .month-circles-wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .month-circles-wrap { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.month-circle-item { background: var(--soft); border: 1px solid var(--line); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+.month-badge-circle { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--accent); background: var(--panel); color: var(--accent-strong); display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+.month-circle-reading { font-weight: 800; font-size: 14px; color: var(--ink); }
+.month-circle-sub { font-size: 11px; color: var(--muted); }
+
+.exit-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 19, 31, 0.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.exit-box {
+  width: 100%;
+  max-width: 400px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* RideLog v9 blue visual refresh */
+:root { --focus-ring: 0 0 0 3px rgba(14,165,233,.22); }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: var(--focus-ring); }
+button.primary, .primary { background: linear-gradient(135deg,#087fbd,#0ea5e9); color:#fff; border:1px solid #087fbd; box-shadow:0 5px 14px rgba(2,132,199,.18); }
+button.btn, .btn { border-color:var(--line); background:var(--soft); color:var(--ink); }
+.mode-btn.active { background:var(--accent2); border-color:var(--accent); color:var(--accent-strong); }
+.pulse-tile { background:rgba(255,255,255,.20); border-color:rgba(255,255,255,.38); }
+.service-edit-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:9px; }
+.service-edit-row button { min-width:92px; }
+.entry-number { display:inline-grid; place-items:center; width:25px; height:25px; margin-right:7px; border-radius:9px; background:var(--accent2); color:var(--accent-strong); font-size:11px; font-weight:800; }
+@media (max-width:520px) { .exit-box { padding:19px; } }
 </style>
 </head>
 <body>
-<header><div><div class="brand">RideLog</div><div class="sub">Your electric vehicle logbook</div></div><div class="toolbar"><button class="vehicle-chip" id="vehicleSwitch">Ola S1 X ▾</button><button class="iconbtn" id="themeToggle" aria-label="Toggle theme">☾</button></div></header>
+<header>
+  <div>
+    <div class="welcome-title" id="headerGreeting">Welcome Gowtham</div>
+    <div class="sub" style="font-size:12px;color:var(--muted)">EV Ride, Battery &amp; Expense Companion</div>
+  </div>
+  <div class="toolbar">
+    <button class="vehicle-chip" id="vehicleSwitch">Ola S1 X ▾</button>
+    <button class="iconbtn" id="themeToggle" aria-label="Toggle theme">☾</button>
+  </div>
+</header>
 <main>
 
 <section id="home" class="tab">
-<div class="card">
-<div class="battery-single"><div class="ring dual" id="batteryRing" style="--charged:0%;--total:0%"><span id="batteryText">—%</span></div><div style="flex:1;min-width:130px"><div style="font-weight:750" id="lastChargeDate">L.C. —</div><div class="battery-legend"><span class="legend-item"><i class="legend-dot" style="background:#638b74"></i>Battery</span><span class="legend-item"><i class="legend-dot" style="background:#e4a34a"></i>Used</span></div></div></div>
+<div class="toolbar" style="margin:6px 0 4px">
+  <div class="muted">Rider: <b id="homeProfileName" style="color:var(--ink)">Gowtham</b></div>
+  <span class="dirty-badge clean" id="homeSyncBadge">Synced</span>
 </div>
+
+<div class="card hero-card">
+  <div class="battery-single">
+    <div class="ring dual" id="batteryRing" style="--charged:0%;--total:0%">
+      <div class="ring-inner">
+        <span class="from-pct" id="batteryFromText">—%</span>
+        <span class="arrow-sep">↓</span>
+        <span class="to-pct" id="batteryText">—%</span>
+      </div>
+    </div>
+    <div style="flex:1;min-width:170px">
+      <div class="toolbar">
+        <div class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:0.6px;font-weight:800">Charging Snapshot</div>
+        <span class="pill" style="background:rgba(255,255,255,0.22);color:#fff" id="homeChargeSource">—</span>
+      </div>
+      <div style="font-weight:800;font-size:20px;margin-top:4px" id="lastChargeDate">—</div>
+      <div class="pulse-grid">
+        <div class="pulse-tile"><small>Battery Change</small><strong id="homeChargeDelta">—</strong></div>
+        <div class="pulse-tile"><small>Energy Estimate</small><strong id="homeLastEff">—</strong></div>
+        <div class="pulse-tile"><small>Trip / Source</small><strong id="homeTripCategory">—</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="grid">
-<div class="metric"><small>Current Odo</small><strong id="homeOdo">— km</strong></div>
-<div class="metric"><small>Last ride</small><strong id="homeDistance">— km</strong></div>
-<div class="metric"><small>P.A.E.</small><strong id="homeEfficiency">— km/kWh</strong></div>
-<div class="metric"><small>Cost/K.M.</small><strong id="homeCostKm">—</strong></div>
+  <div class="metric"><small>Current Odo</small><strong id="homeOdo">— km</strong></div>
+  <div class="metric"><small>Last ride</small><strong id="homeDistance">— km</strong></div>
+  <div class="metric"><small>Efficiency</small><strong id="homeEfficiency">— km/kWh</strong></div>
+  <div class="metric"><small>Cost / km</small><strong id="homeCostKm">—</strong></div>
 </div>
+
+<div class="card" id="smartNotificationCard">
+  <div class="toolbar">
+    <h3>Smart Notifications &amp; Due Reminders</h3>
+    <button class="btn" style="padding:4px 10px;font-size:11px" onclick="requestNotificationPermission()">Enable Push Alerts 🔔</button>
+  </div>
+  <div id="smartNotificationsList" class="muted" style="margin-top:6px">No active notifications right now.</div>
+</div>
+
 <div class="layout">
-<div class="card"><div class="toolbar"><h3>Last recorded ride</h3><span class="pill" id="rideCount">0 entries</span></div><div class="grid"><div><div class="muted">Energy used</div><b id="homeUnits">— kWh</b></div><div><div class="muted">Ride energy cost (estimate)</div><b id="homeCost">—</b></div></div><button class="primary" style="width:100%" onclick="showTab('rides')">＋ Log ride</button></div>
-<div class="card"><h3>Next service</h3><div id="nextService" class="muted">No reminders set. Add one in Service.</div><button class="btn" onclick="showTab('service')">View reminders</button></div>
+  <div class="card">
+    <div class="toolbar"><h3>Last recorded ride</h3><span class="pill" id="rideCount">0 entries</span></div>
+    <div class="grid">
+      <div><div class="muted">Energy used</div><b id="homeUnits" class="big" style="font-size:20px;color:var(--accent-strong)">— kWh</b></div>
+      <div><div class="muted">Electricity cost</div><b id="homeCost" class="big" style="font-size:20px;color:var(--amber)">—</b></div>
+    </div>
+    <button class="primary" style="width:100%;margin-top:14px" onclick="showTab('rides')">＋ Log ride / charge</button>
+  </div>
+  <div class="card">
+    <h3>Next maintenance reminder</h3>
+    <div id="nextService" class="muted">No reminders set. Add one in Expenses.</div>
+    <button class="accent-warm" style="margin-top:12px;width:100%" onclick="showTab('service')">Manage expenses &amp; reminders</button>
+  </div>
 </div>
 </section>
+
 <section id="rides" class="tab hidden">
 <div class="layout">
-<div class="card"><h2 id="rideFormTitle">Log ride / charge</h2><form id="rideForm"><input type="hidden" id="rideId">
-<label>Record date</label><div class="date-select" aria-label="Choose ride date"><select id="chargeDay" aria-label="Day"></select><select id="chargeMonth" aria-label="Month"></select><select id="chargeYear" aria-label="Year"></select></div><input type="hidden" id="chargeDate">
-<label>Record type</label><select id="recordType"><option value="ride">Ride · battery used</option><option value="charge">Charging · battery added</option></select>
-<div class="row"><div><label>Battery from (%)</label><div class="slider-block"><div class="slider-value" id="batteryFromValue">0%</div><input id="batteryFrom" type="range" min="0" max="100" step="1" value="0" required></div></div><div><label>Battery to (%)</label><div class="slider-block"><div class="slider-value" id="batteryToValue">0%</div><input id="batteryTo" type="range" min="0" max="100" step="1" value="0" required></div></div></div>
-<label id="odoLabel">Current Odo (km)</label><div class="slider-block"><div class="odo-controls"><button type="button" class="odo-step" id="odoMinus" aria-label="Decrease odometer by 1 km">−</button><input id="currentOdo" type="number" min="0" step="1" inputmode="numeric" value="0" required aria-label="Current odometer in whole kilometres"><button type="button" class="odo-step" id="odoPlus" aria-label="Increase odometer by 1 km">+</button></div><div class="slider-value" id="currentOdoValue">0 km</div><input id="currentOdoSlider" type="range" min="0" max="180" step="1" value="0" aria-label="Adjust current odometer"><small class="muted" id="odoRangeHint">Use the buttons, enter kilometres, or slide</small></div>
-<label id="energyLabel">Battery energy used (kWh) · calculated automatically</label><input id="energy" type="number" min="0" step=".01" readonly><small class="muted" id="energyHint">Ride energy is estimated from battery percentage used and battery capacity.</small>
-<div class="row"><div><label>Fuel Price (₹/litre) <button type="button" class="iconbtn" onclick="editRates()">✎</button></label><input id="petrolRate" type="number" min="0" step=".01"></div><div><label>Electricity Price (₹/kWh) <button type="button" class="iconbtn" onclick="editRates()">✎</button></label><input id="electricRate" type="number" min="0" step=".01"></div></div>
-<label>Notes (optional)</label><input id="rideNotes" maxlength="160" placeholder="Route or charging notes">
-<button class="primary" type="submit" id="rideSave" style="width:100%">Save</button><button class="btn hidden" type="button" id="rideCancel">Cancel edit</button></form>
+  <div class="card">
+    <h2 id="rideFormTitle">Log ride / charge</h2>
+    <form id="rideForm">
+      <input type="hidden" id="rideId">
+      <label>Last charged date</label>
+      <div class="date-select" aria-label="Choose ride date">
+        <select id="chargeDay" aria-label="Day"></select>
+        <select id="chargeMonth" aria-label="Month"></select>
+        <select id="chargeYear" aria-label="Year"></select>
+      </div>
+      <input type="hidden" id="chargeDate">
+
+      <div class="row">
+        <div>
+          <label>Trip Category</label>
+          <select id="rideTag">
+            <option value="City">🏙️ City / Commute</option>
+            <option value="Highway">🛣️ Highway / Long</option>
+            <option value="Mixed">🔀 Mixed Traffic</option>
+            <option value="Eco">🌱 Eco Efficiency</option>
+          </select>
+        </div>
+        <div>
+          <label>Charging Source</label>
+          <select id="chargeSource">
+            <option value="Home Grid">🔌 Home Grid</option>
+            <option value="Home Solar">☀️ Home Solar (Free)</option>
+            <option value="Public Fast">⚡ Public Fast Charger</option>
+            <option value="Office / Free">🏢 Office / Free</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Battery from (%)</label>
+          <div class="slider-block">
+            <div class="stepper-row">
+              <button type="button" class="step-btn" onclick="stepVal('batteryFrom',-1,0,100)">−</button>
+              <div class="slider-value" id="batteryFromValue">0</div>
+              <button type="button" class="step-btn" onclick="stepVal('batteryFrom',1,0,100)">+</button>
+            </div>
+            <input id="batteryFrom" type="range" min="0" max="100" step="1" value="0" required>
+          </div>
+        </div>
+        <div>
+          <label>Battery to (%)</label>
+          <div class="slider-block">
+            <div class="stepper-row">
+              <button type="button" class="step-btn" onclick="stepVal('batteryTo',-1,0,100)">−</button>
+              <div class="slider-value" id="batteryToValue">0</div>
+              <button type="button" class="step-btn" onclick="stepVal('batteryTo',1,0,100)">+</button>
+            </div>
+            <input id="batteryTo" type="range" min="0" max="100" step="1" value="0" required>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar" style="margin-top:12px">
+        <label style="margin:0">Current Odo (km)</label>
+        <button type="button" class="btn" style="padding:4px 10px;font-size:11px" onclick="openOdoOverrideModal()">✎ Edit Starting Odo</button>
+      </div>
+      <div class="odo-entry-row" style="margin-top:6px">
+        <div class="slider-block" style="margin-top:0">
+          <div class="stepper-row">
+            <button type="button" class="step-btn" onclick="stepOdo(-1)">−</button>
+            <div class="slider-value" id="currentOdoValue">0</div>
+            <button type="button" class="step-btn" onclick="stepOdo(1)">+</button>
+          </div>
+          <input id="currentOdo" type="range" min="0" max="180" step="1" value="0" required>
+          <small class="muted" id="odoRangeHint">Slide from 0 to 180</small>
+        </div>
+        <div class="odo-direct-box">
+          <label for="currentOdoInput">Enter Odo (km)</label>
+          <input id="currentOdoInput" type="number" min="0" step="1" placeholder="e.g. 2450">
+          <small class="muted" style="margin-top:6px">Type exact reading directly</small>
+        </div>
+      </div>
+
+      <label>Estimated electricity used (kWh)</label>
+      <input id="energy" type="number" min="0" step=".01" readonly style="background:var(--soft)">
+
+      <label>Trip Route / Locations (Optional)</label>
+      <div class="row">
+        <input id="rideStartLoc" placeholder="Start (e.g. Villupuram)">
+        <input id="rideEndLoc" placeholder="Destination (e.g. Pondicherry)">
+      </div>
+
+      <div class="row" style="margin-top:10px">
+        <div>
+          <label>Fuel Price (₹/L) <button type="button" class="iconbtn" onclick="editRates()">✎</button></label>
+          <input id="petrolRate" type="number" min="0" step=".01">
+        </div>
+        <div>
+          <label>Power Rate (₹/kWh) <button type="button" class="iconbtn" onclick="editRates()">✎</button></label>
+          <input id="electricRate" type="number" min="0" step=".01">
+        </div>
+      </div>
+
+      <label>Notes (optional)</label>
+      <input id="rideNotes" maxlength="160" placeholder="e.g., City trip, ECO mode, Fast charger">
+
+      <button class="primary" type="submit" id="rideSave" style="width:100%;margin-top:14px">Save Ride</button>
+      <button class="btn hidden" type="button" id="rideCancel" style="width:100%;margin-top:8px">Cancel Edit</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3>Calculated for this ride</h3>
+    <div class="grid">
+      <div class="metric"><small>Distance</small><strong id="calcDistance">— km</strong></div>
+      <div class="metric"><small>Efficiency</small><strong id="calcEfficiency">—</strong></div>
+      <div class="metric"><small>Charging Cost</small><strong id="calcCost">—</strong></div>
+      <div class="metric"><small>Cost / km</small><strong id="calcCostKm">—</strong></div>
+    </div>
+    <p class="muted" style="margin-top:12px">Distance is computed from your previous saved odometer (or base odometer for a new vehicle).</p>
+  </div>
 </div>
-<div class="card"><h3 id="calcTitle">Calculated for this ride</h3><div class="grid"><div class="metric"><small>Distance</small><strong id="calcDistance">— km</strong></div><div class="metric"><small>Efficiency</small><strong id="calcEfficiency">—</strong></div><div class="metric"><small>Charging cost</small><strong id="calcCost">—</strong></div><div class="metric"><small>Cost per km</small><strong id="calcCostKm">—</strong></div></div><p class="muted" id="calcHint">Distance is calculated from the previous ride odometer. The first ride starts at zero unless you have entered an earlier ride.</p></div>
+
+<div class="card">
+  <h2>Ride History &amp; Route Logs</h2>
+  <input id="rideSearch" placeholder="Search date, notes, category, location...">
+  <div class="bulk-bar" id="rideBulkBar">
+    <label><input type="checkbox" id="selectAllRides"> Select All</label>
+    <div class="actions" style="margin-top:0">
+      <button type="button" class="btn-danger" id="deleteSelectedRides" onclick="deleteSelectedRides()">Delete Selected (0)</button>
+      <button type="button" class="btn-danger" id="deleteAllRides" onclick="deleteAllRides()">Delete All</button>
+    </div>
+  </div>
+  <div id="rideHistory" class="muted" style="margin-top:10px">No rides recorded.</div>
 </div>
-<div class="card"><h2>Search</h2><input id="rideSearch" placeholder="Search by date or notes"><div id="rideHistory" class="muted">No rides recorded.</div></div>
 </section>
+
 <section id="service" class="tab hidden">
-<div class="layout"><div class="card"><h2>Add service reminder</h2><form id="serviceForm"><label>Reminder name</label><input id="serviceName" placeholder="e.g. Chain lubrication" required><div class="service-slider"><div class="toolbar"><span>Remind at odometer</span><b id="serviceAtOdoValue">0 km</b></div><input id="serviceAtOdoSlider" type="range" min="0" max="50000" step="10" value="0"></div><div class="service-slider"><div class="toolbar"><span>Repeat interval</span><b id="serviceEveryKmValue">0 km</b></div><input id="serviceEveryKmSlider" type="range" min="0" max="10000" step="10" value="0"></div><div class="service-readings"><div><label>At Odo</label><input id="serviceAtOdo" type="number" min="0" placeholder="km"></div><div><label>Every km</label><input id="serviceEveryKm" type="number" min="0" placeholder="km"></div><div><label>Every days</label><input id="serviceEveryDays" type="number" min="0" placeholder="days"></div></div><label>Next due date (optional)</label><div class="date-pick"><span aria-hidden="true">◷</span><input id="serviceDueDate" type="date"></div><button class="primary" style="width:100%">Add reminder</button></form></div><div class="card"><h3>Reminder logic</h3><p class="muted">Reminders compare the due odometer with the latest odometer saved in Rides. You can edit the target and interval at any time. Date reminders are also shown here.</p></div></div>
-<div class="card"><h2>Your reminders</h2><div id="serviceHistory" class="muted">No reminders yet.</div></div>
+<div class="layout">
+  <div class="card">
+    <h2>Maintenance &amp; Reminders</h2>
+    <p class="muted" style="margin-top:-6px">Keep actual spending and upcoming service reminders separately. Reminders become due when either the date or odometer target is reached first.</p>
+    <div class="mode-switch" role="tablist">
+      <button type="button" class="mode-btn active" id="modeExpenseBtn" onclick="setServiceMode('expense')">💰 Save Expense</button>
+      <button type="button" class="mode-btn" id="modeReminderBtn" onclick="setServiceMode('reminder')">⏰ Set Reminder</button>
+    </div>
+
+    <form id="serviceForm">
+      <input type="hidden" id="serviceMode" value="expense">
+      <input type="hidden" id="serviceEditId" value="">
+
+      <div id="expenseFields">
+        <label>Expense Name (Editable)</label>
+        <input id="serviceExpenseName" placeholder="e.g. Rear Tyre, Engine/Gear Oil, Brake Pad, Mirror">
+        <div class="row">
+          <div>
+            <label>Date</label>
+            <input id="serviceDate" type="date">
+          </div>
+          <div>
+            <label>Time</label>
+            <input id="serviceTime" type="time">
+          </div>
+        </div>
+        <label>Amount Spent (₹)</label>
+        <input id="serviceCost" type="number" min="0" step="0.01" placeholder="₹0">
+      </div>
+
+      <div id="reminderFields" class="hidden">
+        <label>Reminder Category (Editable)</label>
+        <input id="reminderCategoryInput" list="reminderPresets" placeholder="Tyre, Oil, Maintenance, Service or custom">
+        <datalist id="reminderPresets">
+          <option value="Tyre">
+          <option value="Oil">
+          <option value="Maintenance">
+          <option value="Service">
+          <option value="Brake Pads">
+          <option value="Insurance">
+        </datalist>
+        <label>Reminder Note (Optional)</label>
+        <input id="reminderNote" placeholder="e.g. Check pressure or schedule service">
+        <div class="row">
+          <div>
+            <label>Target Date (Whichever hits first)</label>
+            <input id="serviceDueDate" type="date">
+          </div>
+          <div>
+            <label>Target Odometer (km)</label>
+            <input id="serviceAtOdo" type="number" min="0" placeholder="e.g. 12000">
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Repeat Every (km)</label>
+            <input id="serviceEveryKm" type="number" min="0" placeholder="Optional">
+          </div>
+          <div>
+            <label>Repeat Every (days)</label>
+            <input id="serviceEveryDays" type="number" min="0" placeholder="Optional">
+          </div>
+        </div>
+      </div>
+
+      <button class="primary" id="serviceSubmitBtn" type="submit" style="width:100%;margin-top:14px">Save Maintenance Expense</button>
+      <button class="btn hidden" id="serviceCancelEditBtn" type="button" style="width:100%;margin-top:8px">Cancel Edit</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3>Expense &amp; Reminder Summary</h3>
+    <div class="grid" style="margin-top:8px">
+      <div class="metric"><small>Total Expenses</small><strong id="totalServiceCost">₹0</strong></div>
+      <div class="metric"><small>TCO / km</small><strong id="totalTcoKm">—</strong></div>
+    </div>
+    <div id="expenseCategoryBreakdown" class="muted" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Maintenance &amp; Reminder History</h2>
+  <div id="serviceHistory" class="muted">No entries recorded yet.</div>
+</div>
 </section>
+
 <section id="stats" class="tab hidden">
 <div class="card">
-  <div class="toolbar" style="flex-wrap:wrap"><h2>Advanced statistics</h2><select id="statsScope" aria-label="Statistics vehicle" style="max-width:230px"></select></div>
-  <div class="row" style="margin-top:12px"><div><label for="statsMonth">Month</label><input type="month" id="statsMonth"></div><div><label for="statsYear">Year</label><select id="statsYear"></select></div></div>
-  <h3 style="margin-top:18px">Monthly summary</h3>
-  <div class="grid"><div class="metric"><small>Distance</small><strong id="statMonth">0 km</strong></div><div class="metric"><small>Grid electricity</small><strong id="statMonthEnergy">0 kWh</strong></div><div class="metric"><small>Charging cost</small><strong id="statMonthCost">₹0</strong></div><div class="metric"><small>Efficiency</small><strong id="statMonthEfficiency">—</strong></div><div class="metric"><small>Rides / charges</small><strong id="statMonthRides">0</strong></div><div class="metric"><small>Estimated savings</small><strong id="statSavings">₹0</strong></div><div class="metric"><small>Cost per km</small><strong id="statMonthCostKm">—</strong></div><div class="metric"><small>Estimated petrol cost</small><strong id="statMonthPetrol">₹0</strong></div></div>
-  <h3 style="margin-top:22px">Yearly summary</h3>
-  <div class="grid"><div class="metric"><small>Year distance</small><strong id="statYearDistance">0 km</strong></div><div class="metric"><small>Grid electricity</small><strong id="statYearEnergy">0 kWh</strong></div><div class="metric"><small>Charging cost</small><strong id="statYearCost">₹0</strong></div><div class="metric"><small>Average efficiency</small><strong id="statYearEfficiency">—</strong></div><div class="metric"><small>Estimated petrol cost</small><strong id="statYearPetrol">₹0</strong></div><div class="metric"><small>Estimated savings</small><strong id="statYearSavings">₹0</strong></div><div class="metric"><small>Cost per km</small><strong id="statYearCostKm">—</strong></div></div>
-  <h3 style="margin-top:22px">Lifetime summary</h3><div class="grid"><div class="metric"><small>Total distance</small><strong id="statLifeDistance">0 km</strong></div><div class="metric"><small>Total electricity</small><strong id="statLifeEnergy">0 kWh</strong></div><div class="metric"><small>Total charging cost</small><strong id="statLifeCost">₹0</strong></div><div class="metric"><small>Average efficiency</small><strong id="statLifeEfficiency">—</strong></div><div class="metric"><small>Estimated petrol cost</small><strong id="statLifePetrol">₹0</strong></div><div class="metric"><small>Estimated savings</small><strong id="statLifeSavings">₹0</strong></div><div class="metric"><small>Cost per km</small><strong id="statLifeCostKm">—</strong></div></div>
-  <h3 style="margin-top:22px">Monthly distance in selected year</h3><div id="monthBars"></div>
-  <h3 style="margin-top:22px">Efficiency highlights</h3><div id="efficiencyHighlights" class="muted">No data yet.</div>
-  <div id="vehicleBreakdown" style="margin-top:20px"></div><div id="monthlyVehicleBreakdown" style="margin-top:20px"></div>
-  <p class="muted">Ride efficiency uses battery energy consumed; electricity and charging cost use charging records where available. Legacy ride-only records retain estimated costs. Changing battery capacity or charging efficiency affects new records only. Petrol-equivalent cost and savings are estimates using each vehicle's saved petrol mileage and petrol price. A missing or zero mileage is excluded from petrol estimates.</p>
-  <div class="row"><button class="primary" id="makePdf" type="button">Generate monthly PDF</button><button class="btn" id="makeYearPdf" type="button">Generate yearly PDF</button></div>
+  <div class="toolbar" style="flex-wrap:wrap">
+    <h2>Analytics &amp; Savings</h2>
+    <select id="statsScope" aria-label="Statistics vehicle" style="max-width:220px"></select>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <div><label for="statsMonth">Month</label><input type="month" id="statsMonth"></div>
+    <div><label for="statsYear">Year</label><select id="statsYear"></select></div>
+  </div>
+
+  <h3 style="margin-top:18px">Monthly Summary</h3>
+  <div class="grid">
+    <div class="metric"><small>Distance</small><strong id="statMonth">0 km</strong></div>
+    <div class="metric"><small>Electricity</small><strong id="statMonthEnergy">0 kWh</strong></div>
+    <div class="metric"><small>EV Cost</small><strong id="statMonthCost">₹0</strong></div>
+    <div class="metric"><small>Efficiency</small><strong id="statMonthEfficiency">—</strong></div>
+    <div class="metric"><small>Charges</small><strong id="statMonthRides">0</strong></div>
+    <div class="metric"><small>Est. Savings</small><strong id="statSavings">₹0</strong></div>
+  </div>
+
+  <h3 style="margin-top:22px">Yearly Summary</h3>
+  <div class="grid">
+    <div class="metric"><small>Year Distance</small><strong id="statYearDistance">0 km</strong></div>
+    <div class="metric"><small>Electricity</small><strong id="statYearEnergy">0 kWh</strong></div>
+    <div class="metric"><small>EV Cost</small><strong id="statYearCost">₹0</strong></div>
+    <div class="metric"><small>Avg Efficiency</small><strong id="statYearEfficiency">—</strong></div>
+    <div class="metric"><small>Est. Petrol Cost</small><strong id="statYearPetrol">₹0</strong></div>
+    <div class="metric"><small>Est. Savings</small><strong id="statYearSavings">₹0</strong></div>
+  </div>
+
+  <h3 style="margin-top:22px">Battery Health &amp; Performance Tracking</h3>
+  <div class="grid">
+    <div class="metric"><small>Battery Health Status</small><strong id="batteryHealthStatus">Good (100%)</strong></div>
+    <div class="metric"><small>Est. Max Range Realized</small><strong id="batteryRealizedRange">— km</strong></div>
+    <div class="metric"><small>Vs Previous Ride (Eff.)</small><strong id="batteryPrevDelta">—</strong></div>
+    <div class="metric"><small>Previous Ride Realized</small><strong id="batteryPrevRange">—</strong></div>
+  </div>
+
+  <h3 style="margin-top:22px">Long-Term Savings Calculator</h3>
+  <div class="card" style="background:var(--soft);border:1px solid var(--line);padding:14px">
+    <div class="row">
+      <div><label>Petrol Price (₹/L)</label><input id="calcPetrolPrice" type="number" value="105" step="0.5"></div>
+      <div><label>Petrol Mileage (km/L)</label><input id="calcPetrolMileage" type="number" value="40" step="1"></div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <div><label>Target Distance (km)</label><input id="calcProjectedKm" type="number" value="10000" step="500"></div>
+      <div><label>Electricity Tariff (₹/kWh)</label><input id="calcPowerTariff" type="number" value="8.5" step="0.1"></div>
+    </div>
+    <div id="longTermSavingsResults" style="margin-top:14px"></div>
+  </div>
+
+  <h3 style="margin-top:22px">Category Efficiency Breakdown</h3>
+  <div id="categoryBreakdown" class="muted">No category data yet.</div>
+
+  <h3 style="margin-top:22px">Monthly Distance Comparison</h3>
+  <div id="monthCircleReadings"></div>
+
+  <h3 style="margin-top:22px">Efficiency Highlights</h3>
+  <div id="efficiencyHighlights" class="muted">No efficiency data.</div>
+
+  <div id="vehicleBreakdown" style="margin-top:20px"></div>
+
+  <div class="row" style="margin-top:16px">
+    <button class="primary" id="makePdf" type="button">Monthly PDF</button>
+    <button class="btn" id="makeYearPdf" type="button">Yearly PDF</button>
+  </div>
 </div>
 </section>
+
 <section id="profile" class="tab hidden">
-<div class="card"><h2>Vehicle profiles</h2><div id="vehicleList"></div><h3 style="margin-top:18px">Add another vehicle</h3><form id="vehicleForm"><label>Vehicle name</label><input id="newVehicleName" placeholder="e.g. Tata Punch EV" required><label>Registration number</label><input id="newVehicleReg" placeholder="e.g. TN 00 AB 1234"><button class="primary">Add vehicle</button></form></div>
-<div class="card"><h2>Profile & data</h2><label>Selected vehicle name</label><input id="profileName"><label>Registration number</label><input id="profileReg"><label>Assumed petrol vehicle mileage (km/litre)</label><input id="petrolMileage" type="number" min="0" step=".1"><label>Battery capacity (kWh)</label><input id="batteryCapacity" type="number" min="0.1" step=".1"><label>Maximum range per charge (km)</label><input id="maxRange" type="number" min="1" step="1"><label>Charging efficiency (%)</label><input id="chargeEfficiency" type="number" min="1" max="100" step="1"><small class="muted">Default: 4 kWh battery and 90% charging efficiency. Change these if your vehicle specification or measured charging losses differ.</small><button class="primary" id="saveProfile">Save profile</button><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><button class="btn" id="exportData">Export all vehicle data</button> <label class="btn" for="importFile" style="display:inline-block">Import backup</label><input class="hidden" id="importFile" type="file" accept="application/json"><p class="muted">Data is stored locally in this browser on this device. Export backups regularly. Browser data clearing can erase it. PIN protection and cloud sync are not yet included.</p></div>
+<div class="card">
+  <h2>Vehicle Profiles</h2>
+  <div id="vehicleList"></div>
+  <h3 style="margin-top:18px">Add Vehicle</h3>
+  <form id="vehicleForm">
+    <label>Vehicle Name</label><input id="newVehicleName" placeholder="e.g. Tata Punch EV, Ola S1 Pro" required>
+    <label>Registration Number</label><input id="newVehicleReg" placeholder="e.g. TN 16 X 1234">
+    <label>Starting / Current Odometer (km)</label><input id="newVehicleBaseOdo" type="number" min="0" value="0" placeholder="0">
+    <button class="primary" style="margin-top:12px">Add Vehicle</button>
+  </form>
+</div>
+
+<div class="card" id="cloudSyncCard">
+  <div class="toolbar">
+    <h2>Cloud Sync (Manual)</h2>
+    <span class="dirty-badge clean" id="profileSyncBadge">Synced</span>
+  </div>
+  <div class="muted" id="syncStatusText">Ready</div>
+  <div id="cloudSignedOutBox" style="margin-top:12px">
+    <label>Email</label>
+    <input id="cloudEmail" type="email" placeholder="you@example.com">
+    <label>Password</label>
+    <input id="cloudPassword" type="password" placeholder="At least 6 characters">
+    <div class="actions" style="margin-top:12px">
+      <button type="button" class="primary" id="cloudLoginBtn">Sign In</button>
+      <button type="button" class="btn" id="cloudSignUpBtn">Create Account</button>
+      <button type="button" class="btn" id="cloudGoogleBtn">Continue with Google</button>
+    </div>
+  </div>
+  <div id="cloudSignedInBox" class="hidden" style="margin-top:12px">
+    <div class="muted" id="cloudUserEmail" style="margin-bottom:8px"></div>
+    <div class="actions" style="margin-top:6px">
+      <button type="button" class="primary" id="cloudSyncNowBtn">Sync Now</button>
+      <button type="button" class="btn" id="cloudLogoutBtn">Sign Out</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="toolbar">
+    <h2>Profile &amp; Parameters</h2>
+    <div class="actions" style="margin-top:0">
+      <button type="button" class="btn" id="editProfileBtn">Edit</button>
+      <button type="button" class="btn hidden" id="cancelProfileBtn">Cancel</button>
+    </div>
+  </div>
+
+  <div class="grid-2x2" style="margin-top:10px">
+    <div><label>Name</label><input id="profileUserName" placeholder="Gowtham" disabled></div>
+    <div><label>Mobile Number</label><input id="profileMobile" type="tel" placeholder="Mobile number" disabled></div>
+    <div><label>Vehicle Name</label><input id="profileName" disabled></div>
+    <div><label>Registration No.</label><input id="profileReg" disabled></div>
+    <div><label>Starting / Base Odo (km)</label><input id="profileBaseOdo" type="number" min="0" step="1" disabled></div>
+    <div><label>Petrol Mileage (km/L)</label><input id="petrolMileage" type="number" min="0" step=".1" disabled></div>
+    <div><label>Battery (kWh)</label><input id="batteryCapacity" type="number" min="0.1" step=".1" disabled></div>
+    <div><label>Max Range (km)</label><input id="maxRange" type="number" min="1" step="1" disabled></div>
+    <div><label>Charge Eff. (%)</label><input id="chargeEfficiency" type="number" min="1" max="100" step="1" disabled></div>
+  </div>
+
+  <button class="primary hidden" id="saveProfile" style="margin-top:14px;width:100%">Save Profile</button>
+
+  <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+  <div class="actions" style="margin-top:0">
+    <button type="button" class="btn" id="exportToggleBtn">Export</button>
+    <label class="btn" for="importFile" style="display:inline-block;margin:0">Import Backup</label>
+    <input class="hidden" id="importFile" type="file" accept="application/json">
+  </div>
+  <div class="export-menu hidden" id="exportOptionsBox">
+    <button type="button" class="btn" id="exportData">JSON</button>
+    <button type="button" class="btn" id="exportCsv">CSV</button>
+  </div>
+</div>
 </section>
 </main>
-<div class="bottom" id="bottomNav"><button class="active" data-tab="home"><b>⌂</b>Home</button><button data-tab="rides"><b>↗</b>Rides</button><button data-tab="service"><b>⚒</b>Service</button><button data-tab="stats"><b>▥</b>Stats</button><button data-tab="profile"><b>♙</b>Profile</button></div>
+
+<div class="bottom" id="bottomNav">
+  <button class="active" data-tab="home"><b>⌂</b>Home</button>
+  <button data-tab="rides"><b>↗</b>Rides</button>
+  <button data-tab="service"><b>⚒</b>Expenses</button>
+  <button data-tab="stats"><b>▥</b>Stats</button>
+  <button data-tab="profile"><b>♙</b>Profile</button>
+</div>
+
 <script src="app.js"></script>
-</body></html>
+<script type="module" src="firebase-sync.js"></script>
+
+<div id="vehiclePickerModal" class="hidden" style="position:fixed;inset:0;background:rgba(7,19,31,0.52);backdrop-filter:blur(6px);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;">
+  <div class="card" style="width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;">
+    <div class="toolbar" style="margin-bottom:12px;">
+      <h3 style="margin:0">Switch Vehicle Profile</h3>
+      <button type="button" class="iconbtn" onclick="closeVehiclePicker()">✕</button>
+    </div>
+    <div id="vehiclePickerList" class="actions" style="flex-direction:column;gap:10px;"></div>
+  </div>
+</div>
+
+<div id="odoOverrideModal" class="hidden exit-backdrop">
+  <div class="exit-box">
+    <h3 style="margin:0 0 6px">Edit Starting / Base Odometer</h3>
+    <div class="muted" style="margin-bottom:12px">Use this when adding a vehicle that already has kilometers on the odometer.</div>
+    <label for="baseOdoModalInput">Odometer (km)</label>
+    <input id="baseOdoModalInput" type="number" min="0" step="1">
+    <div class="actions" style="margin-top:16px;justify-content:flex-end">
+      <button type="button" class="btn" onclick="closeOdoOverrideModal()">Cancel</button>
+      <button type="button" class="primary" onclick="saveBaseOdoFromModal()">Save Odometer</button>
+    </div>
+  </div>
+</div>
+
+<div id="unsavedExitModal" class="hidden exit-backdrop">
+  <div class="exit-box" id="exitStepPrimary">
+    <h3 style="margin:0 0 6px">Unsaved changes</h3>
+    <div class="muted">You have changes that are not safely synced yet. Save them before leaving RideLog?</div>
+    <div class="actions" style="margin-top:18px;justify-content:flex-end">
+      <button type="button" class="btn" id="exitCancelBtn">Stay</button>
+      <button type="button" class="btn-danger" id="exitDiscardBtn">Discard &amp; Exit</button>
+      <button type="button" class="primary" id="exitSaveBtn">Save &amp; Exit</button>
+    </div>
+  </div>
+  <div class="exit-box hidden" id="exitStepConfirm">
+    <h3 style="margin:0 0 6px">Are you sure?</h3>
+    <div class="muted">Discarding will drop your unsaved changes from this session (previously saved progress stays safe).</div>
+    <div class="actions" style="margin-top:18px;justify-content:flex-end">
+      <button type="button" class="btn" id="confirmDiscardNo">No</button>
+      <button type="button" class="btn-danger" id="confirmDiscardYes">Yes, Discard</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>
